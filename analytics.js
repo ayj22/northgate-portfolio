@@ -11,11 +11,14 @@
     window["ga-disable-" + ID] = false;
     if (loaded) return;
     loaded = true;
+    // A resume link's code must never reach Google: take it out of the address first (visits.js has already read it).
+    if (location.search) history.replaceState(history.state, "", location.pathname + location.hash);
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { dataLayer.push(arguments); };
+    // "set" comes first: Google's own start-up ignores settings given only to "config"
+    gtag("set", { page_referrer: document.referrer.split("?")[0], cookie_path: HOME, cookie_expires: 180 * 86400 });
     gtag("js", new Date());
-    // both addresses go without their endings, so a resume link's code never reaches Google
-    gtag("config", ID, { page_location: location.origin + location.pathname, page_referrer: document.referrer.split("?")[0], cookie_path: HOME, cookie_expires: 180 * 86400 });
+    gtag("config", ID);
     const s = document.createElement("script");
     s.async = true;
     s.src = "https://www.googletagmanager.com/gtag/js?id=" + ID;
@@ -25,7 +28,7 @@
     window["ga-disable-" + ID] = true;
     for (const c of document.cookie.split(";")) {
       const name = c.split("=")[0].trim();
-      if (name.startsWith("_ga")) document.cookie = `${name}=; path=${HOME}; max-age=0`;
+      if (name.startsWith("_ga")) for (const path of [HOME, "/"]) for (const domain of ["", `; domain=${location.hostname}`]) document.cookie = `${name}=; path=${path}${domain}; max-age=0`;
     }
   }
   function ask() {
