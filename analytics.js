@@ -36,12 +36,12 @@
     const box = document.createElement("section");
     box.id = "consent";
     box.setAttribute("aria-label", "Cookie choice");
-    box.innerHTML = `<p><b>May this site use Google Analytics?</b> Its cookies show me visitors' city, device and, for some, age group and gender. Not your name. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses this data</a></p>
+    box.innerHTML = `<p><b>May this site use Google Analytics?</b> Its cookies show me visitors' city and device. If you are signed in to Google with ad personalization on, Google also adds your age group, gender and interests to my totals. I never see who you are. <a href="privacy.html">Details and opting out</a></p>
       <div><button type="button" data-say="no">No thanks</button><button type="button" data-say="yes">Allow</button></div>`;
     box.addEventListener("click", e => {
       const say = e.target.dataset.say;
       if (!say) return;
-      store.set("analytics", say);
+      store.set("analytics-2", say);
       say === "yes" ? start() : stop();
       box.remove();
     });
@@ -57,6 +57,7 @@
   change.type = "button"; change.id = "cookies"; change.textContent = "Cookie choice";
   change.addEventListener("click", ask);
   (document.querySelector("footer .wrap") || document.querySelector(".shell") || document.body).append(" ", change);
-  const said = store.get("analytics");
+  // "-2": people who answered the earlier, shorter question are asked again
+  const said = store.get("analytics-2");
   said === "yes" ? start() : said === "no" ? stop() : ask();
 })();

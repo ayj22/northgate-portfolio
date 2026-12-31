@@ -139,3 +139,4 @@ button.i::after{content:"";position:absolute;inset:-9px}button.i:hover,button.i[
 details.more{padding:0;border-width:2px}details.more>summary{padding:14px 18px;font-size:18px}details.more>div{padding:4px 18px 18px}
 .shot img{height:auto}
 @media (max-width:640px){.tale li{padding-left:28px}.tale p,.tale blockquote{font-size:16px}}
+.legal h2:not(:first-child){margin-top:34px}
